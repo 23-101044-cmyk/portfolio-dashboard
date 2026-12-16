@@ -1,0 +1,43 @@
+.sec3flow { position: relative; overflow-x: clip; }
+.sec3pin { height: 250vh; }
+.sec3 { position: sticky; top: 0; min-height: 100svh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4vw; align-items: center; align-content: center; padding: clamp(60px, 8vw, 150px) var(--gutter); }
+.sec3text { display: grid; gap: clamp(16px, 1.6vw, 28px); justify-items: start; }
+
+/* the folder */
+.sec3folder { position: relative; width: 100%; max-width: 720px; aspect-ratio: 1.25; justify-self: center; }
+.sec3folder::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -4%; height: 8%; border-radius: 50%; background: rgba(30, 26, 46, .16); filter: blur(10px); transform: scaleX(calc(.8 + var(--open, 0) * .3)); }
+.sec3back { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: #5B3FE0; border-radius: 4px 14px 14px 14px; transform-origin: 50% 100%; transform: perspective(1400px) rotateX(calc(var(--open, 0) * 16deg)); box-shadow: inset 0 -40px 60px rgba(30, 26, 46, calc(var(--open, 0) * .35)); }
+.sec3back::before { content: ""; position: absolute; left: 0; top: -7%; width: 38%; height: 9%; background: #5B3FE0; border-radius: 12px 12px 0 0; }
+.sec3front { position: absolute; left: -1%; right: -1%; bottom: 0; height: 66%; z-index: 6; border-radius: 14px; background: linear-gradient(160deg, rgba(201, 182, 255, .62), rgba(123, 92, 255, .72)); box-shadow: 0 calc(var(--open, 0) * 26px) 40px rgba(30, 26, 46, calc(var(--open, 0) * .22)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(240, 238, 233, .22); display: flex; align-items: flex-end; justify-content: space-between; padding: clamp(14px, 1.6vw, 26px); color: var(--paper); transform-origin: 50% 100%; transform: perspective(1400px) rotateX(calc(var(--open, 0) * -76deg)); }
+.sec3front .title { font-size: clamp(24px, 2.6vw, 52px); }
+.sec3back, .sec3front, .sec3folder::after { scale: calc(1 + var(--grow, 0) * .6); opacity: calc(1 - var(--grow, 0)); }
+
+/* the files */
+.sec3fly { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.sec3tile { position: absolute; left: 0; top: 0; will-change: transform; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(18, 16, 24, .18); }
+.sec3tile.landed { box-shadow: none; }
+.sec3tile .phimg { position: absolute; inset: 0; border-radius: 0; }
+.sec3tile .phimg.alt { clip-path: inset(100% 0 0 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
+.sec3tile.hov .phimg.alt { clip-path: inset(0 0 0 0); }
+.sec3tile .script { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: clamp(40px, 4.4vw, 90px); rotate: -10deg; z-index: 2; white-space: nowrap; opacity: 0; clip-path: inset(-40% 100% -40% -10%); transition: clip-path .8s cubic-bezier(.55, .1, .35, 1), opacity .2s; }
+.sec3tile.hov .script { clip-path: inset(-40% -10% -40% -10%); opacity: 1; }
+
+/* the grid they land in */
+.sec3b { padding: clamp(30px, 4vw, 80px) var(--gutter) clamp(80px, 9vw, 170px); }
+.sec3bhead { display: flex; justify-content: space-between; align-items: end; gap: 12px 30px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 50px); }
+.sec3bhead .bodytxt { margin: 0; }
+.sec3grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 2vw, 34px) clamp(10px, 1.2vw, 20px); }
+.sec3slot { display: grid; gap: 10px; align-content: start; }
+.sec3spot { aspect-ratio: 3/4; border-radius: 18px; border: 1.5px dashed var(--line); }
+.sec3meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.sec3slot.in .sec3meta { opacity: 1; transform: none; }
+.sec3meta h3 { margin: 0; font-variation-settings: "wdth" 93, "wght" 750; font-weight: 700; font-size: clamp(15px, 1.25vw, 26px); text-transform: uppercase; letter-spacing: -.02em; line-height: .95; transition: color .2s; }
+.sec3slot:hover h3, .sec3slot:focus-visible h3 { color: var(--violet); }
+html[data-mode="dark"] .sec3slot:hover h3 { color: var(--lilac); }
+.sec3meta .label { color: var(--sub); white-space: nowrap; }
+
+@media (max-width: 1100px) { .sec3grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .sec3 { grid-template-columns: minmax(0, 1fr); }
+  .sec3grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

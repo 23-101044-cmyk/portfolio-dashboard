@@ -1,0 +1,22 @@
+.sec2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 90px) 5vw; align-items: center; padding: clamp(90px, 10vw, 190px) var(--gutter) clamp(60px, 7vw, 130px); }
+.sec2left { display: grid; gap: clamp(20px, 2vw, 36px); justify-items: start; }
+.sec2text p { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(22px, 2.2vw, 40px); line-height: 1.12; margin: 0 0 clamp(18px, 1.6vw, 28px); letter-spacing: -.01em; max-width: 24ch; }
+.sec2right { display: grid; justify-items: center; gap: 14px; }
+.sec2pile { position: relative; width: min(400px, 86%); aspect-ratio: .82; }
+.sec2pile .sec2pic, .sec2pile .sec2hit { position: absolute; width: 58%; aspect-ratio: 3/4; }
+.sec2pic { transition: translate .6s cubic-bezier(.3, 1.4, .5, 1), rotate .6s cubic-bezier(.3, 1.4, .5, 1), scale .4s; box-shadow: 0 10px 30px rgba(18, 16, 24, .14); pointer-events: none; }
+.sec2pic.lift { scale: 1.08; rotate: 0deg !important; }
+.sec2hit { background: none; border: 0; padding: 0; border-radius: 18px; opacity: 0; }
+.sec2hint { color: var(--sub); margin: 0; }
+.sec2carousel { grid-column: 1 / -1; margin: clamp(40px, 6vw, 110px) 0 100px; }
+.sec2carousel .carousel { margin-top: calc(var(--h) * -.45); }
+.sec2strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 26px); align-items: start; padding-top: clamp(20px, 3vw, 60px); }
+.sec2strip li:nth-child(even) { margin-top: clamp(40px, 6vw, 120px); }
+.sec2strip li { will-change: transform; }
+.sec2strip figure { margin: 0; }
+.sec2strip figcaption { margin-bottom: 6px; color: var(--sub); }
+
+@media (max-width: 760px) {
+  .sec2 { grid-template-columns: minmax(0, 1fr); }
+  .sec2strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

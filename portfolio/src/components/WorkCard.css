@@ -1,0 +1,57 @@
+.workgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 2.4vw, 40px) clamp(10px, 1.2vw, 20px); padding: 0 var(--gutter) clamp(80px, 9vw, 170px); }
+.workcard a { display: grid; gap: 10px; }
+.workcardimg { position: relative; aspect-ratio: 3/4; border-radius: 18px; overflow: hidden; }
+.workcardimg .phimg { position: absolute; inset: 0; border-radius: 0; }
+.workcardimg .script { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: clamp(40px, 4.4vw, 90px); rotate: -10deg; z-index: 2; white-space: nowrap; clip-path: inset(-40% 100% -40% -10%); transition: clip-path .8s cubic-bezier(.55, .1, .35, 1); }
+.workcard a:hover .script, .workcard a:focus-visible .script { clip-path: inset(-40% -10% -40% -10%); }
+.workcardmeta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.workcardmeta h3 { margin: 0; font-variation-settings: "wdth" 93, "wght" 750; font-weight: 700; font-size: clamp(16px, 1.3vw, 26px); text-transform: uppercase; letter-spacing: -.02em; line-height: .95; transition: color .2s; }
+.workcard a:hover h3 { color: var(--violet); }
+html[data-mode="dark"] .workcard a:hover h3 { color: var(--lilac); }
+.workcardmeta .label { color: var(--sub); white-space: nowrap; }
+.workcardnote { margin: 0; color: var(--sub); font-size: .9em; }
+@media (max-width: 1000px) { .workgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .workgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* plain cards: tilt towards the mouse, glare, the picture swaps from the middle out, a sticker pops on */
+.workcard.tilt a { perspective: 900px; }
+.workcard.tilt .workcardimg { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: box-shadow .4s, border-radius .4s; }
+.workcard.tilt a:hover .workcardimg { box-shadow: 0 30px 60px -26px rgba(30, 26, 46, .55); border-radius: 26px; }
+.workcard.tilt .phimg.main { transition: transform .8s cubic-bezier(.2, .9, .25, 1); }
+.workcard.tilt a:hover .phimg.main { transform: scale(1.12); }
+.workcard.tilt .phimg.alt { clip-path: circle(0% at var(--gx, 50%) var(--gy, 50%)); transition: clip-path .75s cubic-bezier(.7, 0, .2, 1); }
+.workcard.tilt a:hover .phimg.alt, .workcard.tilt a:focus-visible .phimg.alt { clip-path: circle(150% at var(--gx, 50%) var(--gy, 50%)); }
+.workcardglare { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; mix-blend-mode: soft-light; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .75), transparent 55%); transition: opacity .3s; }
+.workcard.tilt a:hover .workcardglare { opacity: 1; }
+.workcardsticker { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--violet); color: #fff; transform: scale(0) rotate(-120deg); transition: transform .55s cubic-bezier(.3, 1.6, .5, 1); }
+.workcard.tilt a:hover .workcardsticker, .workcard.tilt a:focus-visible .workcardsticker { transform: scale(1) rotate(-12deg); }
+.workcard.tilt a:hover h3 { letter-spacing: .01em; }
+.workcardmeta h3 { transition: color .2s, letter-spacing .4s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* 3D cards, hall-of-fame style: notched frame, model turning inside; on hover the frame lights up,
+   the model grows and the render drops down over it like a curtain with a curved edge */
+.workcard.has3d .workcardimg { aspect-ratio: 400 / 430; border-radius: 0; overflow: visible; }
+.hofbody { position: absolute; inset: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 430' preserveAspectRatio='none'%3E%3Cpath d='M10 1H390A9 9 0 0 1 399 10V379A9 9 0 0 1 390 388H178C168 388 160 392 154 399L138 418C132 425 124 429 114 429H10A9 9 0 0 1 1 420V10A9 9 0 0 1 10 1Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 430' preserveAspectRatio='none'%3E%3Cpath d='M10 1H390A9 9 0 0 1 399 10V379A9 9 0 0 1 390 388H178C168 388 160 392 154 399L138 418C132 425 124 429 114 429H10A9 9 0 0 1 1 420V10A9 9 0 0 1 10 1Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.workcard3d { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .6s, transform .75s cubic-bezier(.65, .05, 0, 1); }
+.workcard3d canvas { display: block; width: 100%; height: 100%; }
+.workcard.spinning .workcard3d { opacity: 1; }
+.workcard.has3d a:hover .workcard3d, .workcard.has3d a:focus-visible .workcard3d { transform: scale(1.1); }
+.workcardposter { position: absolute; inset: 0; border-radius: 0; transition: opacity .6s; }
+.workcard.spinning .workcardposter { opacity: 0; }
+.hofbody .phimg { position: absolute; inset: 0; border-radius: 0; }
+.hofreveal { z-index: 2; clip-path: ellipse(100% 0% at 50% 0%); transform: scale(1.05); transition: clip-path .75s cubic-bezier(.65, .05, 0, 1), transform .75s cubic-bezier(.65, .05, 0, 1); }
+.workcard.has3d a:hover .hofreveal, .workcard.has3d a:focus-visible .hofreveal { clip-path: ellipse(100% 120% at 50% 0%); transform: none; }
+.hofframe { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.hofframe path { fill: none; stroke-width: 1.5; }
+.hofframe .base { stroke: var(--line); }
+.hofframe .lit { stroke: var(--violet); stroke-width: 2; opacity: 0; transition: opacity .75s cubic-bezier(.65, .05, 0, 1); }
+html[data-mode="dark"] .hofframe .lit { stroke: var(--lilac); }
+.workcard.has3d a:hover .hofframe .lit, .workcard.has3d a:focus-visible .hofframe .lit { opacity: 1; }
+/* the name sits in the step at the bottom right */
+.hoflabel { position: absolute; right: 0; bottom: 0; width: 54%; height: 9.8%; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding-right: 12px; z-index: 3; font-size: clamp(11px, .8vw, 14px); line-height: 1; white-space: nowrap; overflow: hidden; }
+.hoflabel b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.hoflabel em { font-style: normal; font-weight: 700; color: var(--violet); }
+html[data-mode="dark"] .hoflabel em { color: var(--lilac); }
+.workcard.has3d .workcardmeta { display: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.workcard.tilt .script { z-index: 3; }

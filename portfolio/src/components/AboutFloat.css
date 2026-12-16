@@ -1,0 +1,9 @@
+/* the empty spot the photo starts from, and the dock it drops into */
+.aboutslot { aspect-ratio: 4/5; width: 100%; }
+.aboutdock { width: min(300px, 70%); justify-self: end; }
+/* the photo itself floats above the page */
+.aboutfloat { position: fixed; left: 0; top: 0; z-index: 40; aspect-ratio: 4/5; border-radius: 18px; overflow: hidden; pointer-events: none; background: var(--stone); box-shadow: 0 24px 60px -24px rgba(18, 16, 24, .45); will-change: transform, width; }
+.aboutfloat > img, .aboutfloat > .aboutfloatph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; opacity: 0; transform: scale(1.08); transition: opacity .35s, transform .7s cubic-bezier(.2, .9, .25, 1); }
+.aboutfloat > .on { opacity: 1; transform: none; }
+.aboutfloatph .label { position: absolute; top: 9px; left: 10px; opacity: .6; }
+.aboutfloatn { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; color: #F1EEE6; background: rgba(18, 16, 24, .55); padding: 6px 10px; border-radius: 999px; width: fit-content; max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

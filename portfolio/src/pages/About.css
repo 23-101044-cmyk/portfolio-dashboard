@@ -1,0 +1,30 @@
+.aboutsec1 { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 5vw; align-items: center; padding: 0 var(--gutter) clamp(80px, 9vw, 160px); }
+.aboutpic { aspect-ratio: 4/5; }
+.aboutbio { display: grid; gap: clamp(16px, 1.6vw, 28px); justify-items: start; }
+.aboutbio .label { color: var(--sub); margin: 0; }
+.aboutbiotxt { margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(24px, 2.4vw, 44px); line-height: 1.1; letter-spacing: -.01em; }
+.aboutsec2 { padding: clamp(80px, 9vw, 160px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 3vw, 50px) 5vw; align-items: center; }
+.aboutsec2main { display: grid; gap: clamp(24px, 3vw, 50px); }
+.aboutsec2 .aboutdock { width: clamp(200px, 22vw, 320px); }
+.aboutchips { display: flex; flex-wrap: wrap; gap: 10px; }
+.aboutchips li { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); transition: background .25s, color .25s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.aboutchips li:hover { background: var(--lilac); color: var(--navy); transform: rotate(-4deg) scale(1.06); }
+.aboutchips.light li:hover { background: var(--violet); color: #fff; }
+.aboutsec3 { padding: clamp(80px, 9vw, 160px) var(--gutter); display: grid; gap: clamp(24px, 3vw, 50px); }
+.aboutlist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.aboutlist li { padding: 22px 18px 26px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.aboutlist .label { color: var(--violet); }
+.aboutlist h3 { margin: 0; font-variation-settings: "wdth" 93, "wght" 750; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(18px, 1.5vw, 28px); line-height: .95; }
+.aboutlist p { margin: 0; color: var(--sub); }
+.aboutsec4 { padding: 0 var(--gutter) clamp(80px, 9vw, 160px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5vw; }
+.aboutsec4 > div { display: grid; gap: clamp(20px, 2vw, 36px); align-content: start; }
+.aboutedu li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.aboutedu h3 { margin: 0; font-size: 1.1em; }
+.aboutedu p { margin: 4px 0 0; color: var(--sub); }
+@media (max-width: 900px) { .aboutlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .aboutsec1, .aboutsec2, .aboutsec4 { grid-template-columns: minmax(0, 1fr); }
+  .aboutsec2 .aboutdock { width: min(260px, 70%); justify-self: center; }
+  .aboutlist { grid-template-columns: minmax(0, 1fr); }
+}
+.aboutpic img { object-position: 50% 62%; }

@@ -1,0 +1,7 @@
+.sec6 { position: relative; padding: clamp(70px, 9vw, 170px) 0; overflow: hidden; }
+.sec6head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; padding: 0 var(--gutter); align-items: start; position: relative; z-index: 2; }
+.sec6script { position: absolute; left: 4vw; top: 8%; font-size: clamp(130px, 22vw, 420px); rotate: -10deg; z-index: 1; color: var(--lilac); opacity: .9; }
+.sec6marquee { position: relative; z-index: 2; overflow: hidden; margin-top: clamp(60px, 8vw, 150px); white-space: nowrap; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.sec6track { display: inline-flex; gap: clamp(40px, 5vw, 100px); padding-right: clamp(40px, 5vw, 100px); will-change: transform; }
+.sec6track li { font-variation-settings: "wdth" 93, "wght" 750; font-size: clamp(22px, 2.4vw, 46px); text-transform: uppercase; letter-spacing: -.03em; color: var(--mute); }
+@media (max-width: 760px) { .sec6head { grid-template-columns: minmax(0, 1fr); } }

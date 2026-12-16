@@ -1,0 +1,12 @@
+.btn { display: inline-flex; align-items: center; gap: 8px; height: var(--btnh); padding: 0 clamp(14px, 1.2vw, 22px); border-radius: 999px; background: var(--violet); color: #fff; font-variation-settings: "wdth" 100, "wght" 650; font-size: clamp(11px, .9vw, 15px); text-transform: uppercase; border: 0; white-space: nowrap; }
+.btn svg { width: 14px; height: 14px; flex: none; transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.btn:hover svg { transform: rotate(-45deg); }
+.btnroll { display: inline-block; overflow: hidden; height: 1.2em; line-height: 1.2em; }
+.btnroll > span { display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.6, 0, .2, 1); }
+.btn:hover .btnroll > span { transform: translateY(-50%); }
+.roundarrow { width: calc(var(--btnh) + 2px); height: calc(var(--btnh) + 2px); border-radius: 50%; background: var(--violet); color: #fff; display: grid; place-items: center; }
+.roundarrow svg { width: 40%; height: 40%; transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* outlined version, used next to a main button */
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--violet); }

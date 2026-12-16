@@ -1,0 +1,2 @@
+.pagetx { position: fixed; inset: 0; z-index: 103; display: grid; place-items: center; color: var(--paper); pointer-events: none; opacity: 0; transition: opacity .3s; padding: 20px; text-align: center; }
+.pagetx.on { opacity: 1; }

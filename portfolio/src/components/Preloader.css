@@ -1,0 +1,8 @@
+.preloader { position: fixed; inset: 0; z-index: 102; color: var(--paper); pointer-events: none; transition: opacity .5s, transform .8s cubic-bezier(.7, 0, .2, 1); }
+.preloader.out { opacity: 0; transform: translateY(-6vh); }
+.presig { position: absolute; left: 50%; top: 44%; translate: -50% -50%; font-size: clamp(90px, 17vw, 300px); rotate: -8deg; white-space: nowrap; color: var(--lilac); }
+.prenum { position: absolute; right: var(--gutter); bottom: max(2vw, 14px); font-size: clamp(70px, 13vw, 260px); }
+.pretop { position: absolute; left: var(--gutter); top: max(2.4vw, 16px); }
+.prebottom { position: absolute; left: var(--gutter); bottom: max(2.4vw, 16px); }
+.prebar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: calc(max(2.4vw, 16px) + 2.4em); height: 1px; background: rgba(240, 238, 233, .2); }
+.prebar i { display: block; height: 100%; background: var(--lilac); }

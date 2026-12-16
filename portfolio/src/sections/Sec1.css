@@ -1,0 +1,7 @@
+.sec1 { padding: clamp(110px, 14vw, 260px) var(--gutter); text-align: center; display: grid; justify-items: center; gap: clamp(24px, 3vw, 50px); }
+.sec1badge { display: grid; justify-items: center; gap: 8px; color: var(--sub); }
+.sec1badge svg { width: 44px; height: 44px; }
+.sec1title { max-width: 14.5em; }
+.sec1word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+.sec1word i { display: inline-block; font-style: normal; transform: translateY(105%); transition: transform .9s cubic-bezier(.2, .9, .25, 1); transition-delay: var(--d); }
+.sec1title.in .sec1word i { transform: none; }

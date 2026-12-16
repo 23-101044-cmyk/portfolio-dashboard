@@ -1,0 +1,19 @@
+.sec4 { position: relative; }
+.sec4sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.sec4track { display: flex; gap: clamp(8px, .8vw, 14px); padding: 0 var(--gutter); align-items: center; will-change: transform; }
+.sec4intro { flex: none; width: min(36vw, 560px); padding-right: 4vw; display: grid; gap: clamp(14px, 1.4vw, 24px); }
+.sec4card { flex: none; width: clamp(220px, 21vw, 400px); aspect-ratio: 3/4; border: 1px solid #2A2636; border-radius: 24px; background: #1A1726; padding: 8px; display: flex; flex-direction: column; gap: 8px; color: var(--paper); }
+.sec4card:nth-child(odd) { translate: 0 32px; rotate: 2deg; }
+.sec4card:nth-child(even) { translate: 0 -30px; rotate: -2deg; }
+.sec4img { position: relative; flex: 1; border-radius: 18px; overflow: hidden; }
+.sec4img .phimg { position: absolute; inset: 0; border-radius: 0; transition: opacity .45s; }
+.sec4img .phimg.alt { opacity: 0; }
+.sec4card:hover .phimg.alt, .sec4card:focus-visible .phimg.alt { opacity: 1; }
+.sec4meta { display: flex; justify-content: space-between; gap: 10px; padding: 2px 4px 4px; }
+.sec4meta em { font-style: normal; color: var(--lilac); }
+.sec4card:hover .sec4meta span { color: var(--lilac); }
+.sec4end { flex: none; width: min(420px, 80vw); font-size: clamp(34px, 4vw, 60px); color: var(--lilac); padding-left: 3vw; pointer-events: auto; }
+.sec4end p { margin: 0 0 24px; }
+.sec4bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(18px, 2vw, 36px); height: 1px; background: #2A2636; }
+.sec4bar i { display: block; height: 100%; width: 0; background: var(--lilac); }
+@media (max-width: 760px) { .sec4intro { width: 80vw; } }

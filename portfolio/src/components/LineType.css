@@ -1,0 +1,4 @@
+/* each word fades and un-blurs in turn, one line after another, like it's being typed */
+.linetype span { display: inline-block; white-space: pre; opacity: 0; filter: blur(8px); transform: translateY(.35em); transition: opacity .5s, filter .6s, transform .6s cubic-bezier(.2, .9, .25, 1); transition-delay: var(--d, 0s); }
+.linetype.on span { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .linetype span { transition: none; opacity: 1; filter: none; transform: none; } }
