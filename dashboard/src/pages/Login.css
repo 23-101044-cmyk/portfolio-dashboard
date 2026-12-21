@@ -1,0 +1,30 @@
+.login { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.loginart { position: relative; overflow: hidden; background: var(--navy); color: var(--paper); padding: clamp(28px, 4vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.loginart .label { color: #B9B4C8; position: relative; z-index: 2; }
+.loginbig { position: relative; z-index: 2; margin: 0; font-variation-settings: "wdth" 93, "wght" 750; font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; line-height: .82; font-size: clamp(64px, 9vw, 170px); }
+.loginbig .serif { color: var(--lilac); }
+.loginscript { position: relative; z-index: 2; font-size: clamp(54px, 6vw, 110px); color: var(--lilac); rotate: -6deg; align-self: flex-end; }
+.loginblobs i { position: absolute; border-radius: 50%; filter: blur(2px); animation: drift 14s ease-in-out infinite alternate; }
+.loginblobs i:nth-child(1) { width: 46%; aspect-ratio: 1; right: -10%; top: -12%; background: radial-gradient(circle at 30% 30%, var(--violet), transparent 70%); opacity: .55; }
+.loginblobs i:nth-child(2) { width: 30%; aspect-ratio: 1; left: -8%; bottom: 8%; background: radial-gradient(circle, var(--pink), transparent 70%); opacity: .22; animation-delay: -5s; }
+.loginblobs i:nth-child(3) { width: 22%; aspect-ratio: 1; right: 20%; bottom: -6%; background: radial-gradient(circle, var(--lime), transparent 70%); opacity: .18; animation-delay: -9s; }
+@keyframes drift { to { transform: translate(-30px, 40px) scale(1.12); } }
+
+.loginform { display: grid; place-items: center; padding: clamp(28px, 4vw, 64px) clamp(20px, 4vw, 64px); }
+.loginform form { width: min(420px, 100%); display: grid; gap: 18px; }
+.loginform .title { font-size: clamp(48px, 5vw, 84px); }
+.loginform .sub { margin: -6px 0 4px; }
+.loginerr { background: #FFE1E1; color: #8C2222; border-radius: 16px; padding: 13px 16px; font-size: 15px; animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.pwbox { position: relative; }
+.pwbox input { padding-right: 70px !important; }
+.pwshow { position: absolute; right: 8px; top: 50%; translate: 0 -50%; background: none; border: 0; color: var(--violet); padding: 8px; font-size: 11px; }
+.loginbtn { height: 54px; font-size: 16px; margin-top: 4px; }
+.backlink { color: var(--grey); justify-self: center; font-size: 11px; }
+.backlink:hover { color: var(--violet); }
+
+@media (max-width: 860px) {
+  .login { grid-template-columns: minmax(0, 1fr); }
+  .loginart { min-height: 260px; }
+  .loginscript { display: none; }
+}

@@ -1,0 +1,9 @@
+.toasts { position: fixed; right: 20px; bottom: 20px; z-index: 200; display: grid; gap: 10px; width: min(380px, calc(100vw - 40px)); }
+.toast { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 18px; border-radius: 18px; background: var(--navy); color: var(--paper); box-shadow: 0 18px 40px -12px rgba(18, 16, 24, .45); animation: toastin .45s cubic-bezier(.3, 1.4, .5, 1); }
+.toast p { margin: 0; flex: 1; font-size: 15px; }
+.toast button { background: none; border: 0; color: inherit; opacity: .6; font-size: 22px; line-height: 1; padding: 0 4px; }
+.toast button:hover { opacity: 1; }
+.toastdot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--lime); }
+.toast.error .toastdot { background: #FF7A7A; }
+.toast.info .toastdot { background: var(--lilac); }
+@keyframes toastin { from { opacity: 0; transform: translateY(14px) scale(.96); } }
