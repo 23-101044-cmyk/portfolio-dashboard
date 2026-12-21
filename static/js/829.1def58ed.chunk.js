@@ -1,0 +1,2 @@
+"use strict";(Array.isArray(globalThis.webpackChunkportfolio_dashboard)?globalThis.webpackChunkportfolio_dashboard:globalThis.webpackChunkportfolio_dashboard=[]).push([[829],{829(o){o.exports=function(){throw new Error("ws does not work in the browser. Browser clients must use the native WebSocket object")}}}]);
+//# sourceMappingURL=829.1def58ed.chunk.js.map
