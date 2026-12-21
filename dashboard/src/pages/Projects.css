@@ -1,0 +1,28 @@
+.star { color: var(--violet); font-size: 14px; }
+.statussel { appearance: none; border: 0; border-radius: 999px; padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; background: var(--stone); color: var(--grey); }
+.statussel.published { background: #E6F6C8; color: #4C6B12; }
+.statussel.draft { background: var(--peach); color: #A35A1A; }
+.samplepill { margin-left: 6px; }
+.countlink { color: var(--violet); font-family: "JetBrains Mono", monospace; font-size: 13px; }
+.countlink:hover { text-decoration: underline; }
+
+.coverbox { position: relative; border-radius: 20px; overflow: hidden; background: var(--stone); aspect-ratio: 16 / 9; border: 1.5px dashed transparent; }
+.coverbox.bad { border-color: var(--red); }
+.coverbox img { width: 100%; height: 100%; object-fit: cover; }
+.coverempty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--mute); }
+.coverempty svg { width: 36px; height: 36px; }
+.coverbtns { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; }
+.coverbtns .ghost { background: rgba(240, 238, 233, .9); }
+.coverbtns label { cursor: pointer; }
+
+.gallerygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.galleryitem { position: relative; margin: 0; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--stone); }
+.galleryitem img, .galleryitem video { width: 100%; height: 100%; object-fit: cover; }
+.galleryitem.new { outline: 2px solid var(--violet); outline-offset: -2px; }
+.newtag { position: absolute; left: 8px; top: 8px; background: var(--violet); color: #fff; border-radius: 999px; padding: 3px 8px; font-size: 9px; }
+.galleryx { position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(30, 26, 46, .75); color: #fff; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.galleryx:hover { background: var(--red); }
+.galleryadd { aspect-ratio: 1; border-radius: 16px; border: 1.5px dashed var(--line); display: grid; place-content: center; justify-items: center; gap: 2px; cursor: pointer; color: var(--grey); transition: border-color .2s, color .2s; background: #fff; }
+.galleryadd:hover { border-color: var(--violet); color: var(--violet); }
+.galleryadd .plus { font-size: 30px; line-height: 1; }
+.savingtxt { margin-right: auto; align-self: center; color: var(--violet); }
