@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useData, useThumbs } from "../hooks/useData";
+import { useData, useThumbs, useQuery } from "../hooks/useData";
+import { supabase } from "../supabase";
 import { useFrame, clamp, ease, reduced, finePointer, rnd } from "../hooks/useFrame";
 import { useGoTo } from "../components/PageTransition";
 import TiltText from "../components/TiltText";
@@ -9,6 +10,8 @@ import Btn, { Arrow } from "../components/Btn";
 import "./About.css";
 
 const IS_MAIN = /web|app|ui|ux/i;
+const SKILL_GROUPS = { ui: "UI", ux: "UX", visual: "Visual", branding: "Branding", design: "Design", tools: "Tools", soft: "Soft skills", other: "Other" };
+const year = (d) => (d ? new Date(d).getFullYear() : "");
 
 // a script word that writes itself in when it scrolls into view
 function Write({ children, className = "" }) {
@@ -89,7 +92,13 @@ function Polaroid({ photo, slides, dockRef }) {
 
 function About() {
   const goTo = useGoTo();
-  const { tools, categories } = useData();
+  const { tools, categories, profile } = useData();
+  // these three are managed from the admin dashboard
+  const skills = useQuery(() => supabase.from("skills").select("id,name,skill_group,proficiency,sort_order").eq("is_visible", true).order("sort_order"), []).rows || [];
+  const services = (useQuery(() => supabase.from("services").select("id,title,short_description,is_placeholder,sort_order").eq("is_visible", true).order("sort_order"), []).rows || []).filter((s) => !s.is_placeholder);
+  const education = (useQuery(() => supabase.from("education").select("id,institution,qualification,field_of_study,start_date,end_date,is_current,description,is_placeholder,sort_order").eq("is_visible", true).order("sort_order"), []).rows || []).filter((e) => !e.is_placeholder);
+  const story = profile && profile.long_bio ? profile.long_bio.split(/\n\s*\n/).filter((p) => p.trim()) : [];
+  const skillGroups = Object.keys(SKILL_GROUPS).map((g) => ({ g, list: skills.filter((s) => s.skill_group === g) })).filter((x) => x.list.length);
   const { byCat } = useThumbs();
   const dockRef = useRef(null);
   const peekRef = useRef(null);
@@ -167,10 +176,14 @@ function About() {
       <section className="story paperband" data-t="0">
         <div><h2 className="title"><TiltText text="My" /> <span className="serif acc">story</span></h2></div>
         <div>
-          <div className="slotnote">
-            <span className="label">Space for your story</span>
-            <p>A few lines in your own words go here: how you got into design, what you love working on, and what you want people to know about you.</p>
-          </div>
+          {story.length ? (
+            <div className="storytext">{story.map((p, i) => <p key={i}>{p}</p>)}</div>
+          ) : (
+            <div className="slotnote">
+              <span className="label">Space for your story</span>
+              <p>A few lines in your own words go here: how you got into design, what you love working on, and what you want people to know about you.</p>
+            </div>
+          )}
           <div className="facts">
             <div className="fact"><span className="label">Mainly</span><span className="serif">UX/UI</span><span className="label">Websites &amp; apps</span></div>
             <div className="fact"><span className="label">Also</span><span className="serif">Graphic</span><span className="label">Print, brand, motion</span></div>
@@ -178,6 +191,63 @@ function About() {
           </div>
         </div>
       </section>
+
+      {services.length > 0 && (
+        <section className="offer navyband" data-t="1">
+          <div className="make-head">
+            <h2 className="title"><TiltText text="What I" /> <span className="serif acc">offer</span></h2>
+            <p className="bodytxt">Services you can hire me for.</p>
+          </div>
+          <ol className="offerlist">
+            {services.map((s, i) => (
+              <li key={s.id} className="offeritem">
+                <span className="label offernum">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="offername">{s.title}</h3>
+                {s.short_description && <p>{s.short_description}</p>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {skillGroups.length > 0 && (
+        <section className="skillsec paperband" data-t="0">
+          <h2 className="title"><TiltText text="Skills &" /> <span className="serif acc">strengths</span></h2>
+          <div className="skillgroups">
+            {skillGroups.map(({ g, list }) => (
+              <div key={g} className="skillgroup">
+                <span className="label">{SKILL_GROUPS[g]}</span>
+                <ul>
+                  {list.map((s) => (
+                    <li key={s.id}>
+                      <span>{s.name}</span>
+                      {s.proficiency && <span className="skilldots" aria-label={s.proficiency + " out of 5"}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= s.proficiency ? "on" : ""} />)}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {education.length > 0 && (
+        <section className="edusec paperband" data-t="0">
+          <h2 className="title"><TiltText text="My" /> <span className="serif acc">education</span></h2>
+          <ol className="edulist">
+            {education.map((e) => (
+              <li key={e.id}>
+                <span className="label eduyears">{year(e.start_date)}{(e.start_date || e.end_date || e.is_current) && " – "}{e.is_current ? "Now" : year(e.end_date)}</span>
+                <div>
+                  <h3 className="serif">{e.qualification}</h3>
+                  <p className="label">{e.institution}{e.field_of_study ? " · " + e.field_of_study : ""}</p>
+                  {e.description && <p className="edudesc">{e.description}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="tools paperband" data-t="0">
         <Write className="tools-script">Tools</Write>

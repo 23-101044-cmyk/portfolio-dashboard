@@ -17,7 +17,7 @@ function Project() {
   const { categories } = useData();
   const { loading, rows } = useQuery(
     () => supabase.from("projects")
-      .select("id,title,short_description,description,design_concept,outcome,client_name,project_url,project_date,category_id,project_objectives(objective,sort_order),project_tools(tools(name)),thumb:media!projects_thumbnail_media_id_fkey(bucket_id,storage_path,alt_text),project_images(caption,image_role,sort_order,media(bucket_id,storage_path,mime_type,alt_text))")
+      .select("id,title,short_description,description,design_concept,outcome,client_name,project_url,prototype_url,project_date,category_id,project_objectives(objective,sort_order),project_tools(tools(name)),thumb:media!projects_thumbnail_media_id_fkey(bucket_id,storage_path,alt_text),project_images(caption,image_role,sort_order,media(bucket_id,storage_path,mime_type,alt_text))")
       .eq("slug", slug).limit(1),
     [slug]
   );
@@ -69,6 +69,7 @@ function Project() {
           )}
           {p.outcome && <article><h2 className="label">Outcome</h2><p>{p.outcome}</p></article>}
           {p.project_url && <a className="projlink" href={p.project_url} target="_blank" rel="noreferrer">Visit the project ↗</a>}
+          {p.prototype_url && <a className="projlink" href={p.prototype_url} target="_blank" rel="noreferrer">Open the prototype ↗</a>}
         </div>
       </section>
     </div>

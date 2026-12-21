@@ -50,6 +50,43 @@ html[data-mode="dark"] .pol { background: #F0EEE9; }
 .fact .serif { font-size: clamp(28px, 2.6vw, 50px); line-height: .9; color: var(--ink); }
 .fact .label { color: var(--sub); }
 
+.storytext { display: grid; gap: 1em; }
+.storytext p { margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(22px, 2vw, 36px); line-height: 1.16; letter-spacing: -.01em; max-width: 30ch; }
+.storytext p + p { font-family: inherit; font-size: inherit; line-height: 1.45; color: var(--sub); max-width: 56ch; letter-spacing: 0; }
+
+/* what I offer (services from the dashboard) */
+.offer { padding: clamp(90px, 10vw, 190px) var(--gutter); display: grid; gap: clamp(40px, 5vw, 90px); }
+.offerlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4vw; counter-reset: none; }
+.offeritem { border-top: 1px solid var(--line); padding: clamp(20px, 2vw, 34px) 0 clamp(26px, 2.6vw, 44px); display: grid; gap: 12px; align-content: start; transition: border-color .3s; }
+.offeritem:hover { border-color: var(--lilac); }
+.offernum { color: var(--acc); }
+.offername { margin: 0; font-family: "Mona Sans", Arial, sans-serif; font-variation-settings: "wdth" 93, "wght" 750; font-weight: 700; font-size: clamp(24px, 2.3vw, 44px); text-transform: uppercase; letter-spacing: -.03em; line-height: .92; transition: color .25s, transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.offeritem:hover .offername { color: var(--acc); transform: translateX(.2em); }
+.offeritem p { margin: 0; color: var(--sub); max-width: 36ch; }
+
+/* skills */
+.skillsec { padding: clamp(90px, 10vw, 190px) var(--gutter) clamp(40px, 5vw, 90px); display: grid; gap: clamp(30px, 4vw, 70px); }
+.skillgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: clamp(20px, 3vw, 50px); }
+.skillgroup > .label { color: var(--sub); display: block; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.skillgroup ul { list-style: none; margin: 0; padding: 0; }
+.skillgroup li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); font-family: "DM Serif Display", Georgia, serif; font-size: clamp(22px, 1.9vw, 34px); line-height: 1; transition: color .25s, padding .45s cubic-bezier(.3, 1.3, .5, 1); }
+.skillgroup li:hover { color: var(--acc); padding-left: .3em; }
+.skilldots { display: inline-flex; gap: 4px; flex: none; }
+.skilldots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--acc); }
+.skilldots i.on { background: var(--acc); }
+
+/* education timeline */
+.edusec { padding: clamp(60px, 7vw, 130px) var(--gutter); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4vw; align-items: start; }
+.edulist { list-style: none; margin: 0; padding: 0; }
+.edulist li { display: grid; grid-template-columns: minmax(110px, .3fr) minmax(0, 1fr); gap: 20px; padding: clamp(18px, 2vw, 30px) 0; border-top: 1px solid var(--line); }
+.edulist li:last-child { border-bottom: 1px solid var(--line); }
+.eduyears { color: var(--acc); padding-top: .4em; }
+.edulist h3 { margin: 0 0 8px; font-size: clamp(26px, 2.4vw, 46px); line-height: 1; }
+.edulist .label { color: var(--sub); margin: 0; }
+.edudesc { margin: 12px 0 0; color: var(--sub); max-width: 52ch; }
+
+@media (max-width: 1100px) and (min-width: 761px) { .offerlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* tools */
 .tools { padding: clamp(60px, 7vw, 140px) var(--gutter) clamp(90px, 10vw, 190px); display: grid; gap: clamp(30px, 4vw, 70px); position: relative; }
 .tools-script { position: absolute; right: 5vw; top: 2%; font-size: clamp(90px, 14vw, 280px); rotate: -10deg; opacity: .9; }
@@ -59,7 +96,9 @@ html[data-mode="dark"] .pol { background: #F0EEE9; }
 .ab-cta { padding: 0 var(--gutter) clamp(90px, 10vw, 190px); display: grid; justify-items: center; text-align: center; gap: clamp(20px, 2vw, 34px); }
 
 @media (max-width: 760px) {
-  .ab-hero, .groups, .story { grid-template-columns: minmax(0, 1fr); }
+  .ab-hero, .groups, .story, .edusec { grid-template-columns: minmax(0, 1fr); }
+  .offerlist { grid-template-columns: minmax(0, 1fr); }
+  .edulist li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .ab-hero { gap: 60px; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .peek { display: none; }
