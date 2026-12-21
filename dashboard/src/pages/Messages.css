@@ -1,0 +1,20 @@
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 14px; font-size: 14px; text-transform: capitalize; }
+.tab span { font-family: "JetBrains Mono", monospace; font-size: 11px; opacity: .6; margin-left: 4px; }
+.tab.on { background: var(--navy); color: var(--paper); border-color: var(--navy); }
+.inbox { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 14px; min-height: 360px; }
+.msglist { display: grid; align-content: start; gap: 4px; max-height: 70vh; overflow-y: auto; }
+.msgrow { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; background: none; border: 0; padding: 10px; border-radius: 16px; }
+.msgrow:hover { background: var(--paper); }
+.msgrow.on { background: #E9E2FF; }
+.msgrow .cellmain { flex: 1; }
+.msgrow.unread b::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--violet); margin-left: 8px; vertical-align: middle; }
+.avatar.small { width: 36px; height: 36px; border-radius: 50%; background: var(--lilac); display: grid; place-items: center; font-family: "DM Serif Display", serif; flex: none; }
+.msgdate { color: var(--mute); font-size: 10px; }
+.msgread { background: var(--paper); border-radius: 20px; padding: 22px; display: grid; gap: 16px; align-content: start; }
+.msghead { display: flex; justify-content: space-between; gap: 14px; }
+.msghead h2 { margin: 0 0 6px; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; }
+.msghead p { margin: 0 0 8px; }
+.msgbody { white-space: pre-wrap; margin: 0; line-height: 1.5; }
+.msgactions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 860px) { .inbox { grid-template-columns: minmax(0, 1fr); } .msglist { max-height: 40vh; } }
