@@ -26,7 +26,7 @@
 /* the brass pole each card rides on */
 .carpole { position: absolute; left: 50%; width: 4px; translate: -50% 0; top: calc(var(--h) * -.55); bottom: calc(var(--h) * -.25); z-index: -1; border-radius: 2px;
   background: repeating-linear-gradient(180deg, #FFE58A 0 8px, #C9A23A 8px 16px); -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%); }
-.carhint { position: absolute; left: 50%; bottom: -80px; white-space: nowrap; translate: -50% 0; color: var(--sub); margin: 0; pointer-events: none; }
+.carhint { text-align: center; color: var(--sub); margin: 0; }
 html[data-mode="dark"] .carname b, html[data-mode="dark"] .carcard:hover .carname { color: var(--lilac); }
 
 @media (max-width: 760px) {

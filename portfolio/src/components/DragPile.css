@@ -1,0 +1,19 @@
+/* the pile and the photos you've dropped around the page */
+.dpile { position: relative; width: min(400px, 86%); aspect-ratio: .82; border-radius: 24px; outline: 1.5px dashed transparent; outline-offset: 14px; transition: outline-color .2s; }
+.dpile.over { outline-color: var(--violet); }
+.dslot, .dfree { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.dslot { position: absolute; width: 58%; aspect-ratio: 3/4; transition: translate .6s cubic-bezier(.3, 1.4, .5, 1), rotate .6s cubic-bezier(.3, 1.4, .5, 1), scale .4s, left .6s cubic-bezier(.3, 1.15, .5, 1), top .6s cubic-bezier(.3, 1.15, .5, 1); }
+.dslot.lift { scale: 1.08; rotate: 0deg !important; }
+.dslot .dpic, .dfree .dpic { position: absolute; inset: 0; box-shadow: 0 10px 30px rgba(18, 16, 24, .14); pointer-events: none; }
+.dslot img, .dfree img { pointer-events: none; -webkit-user-drag: none; }
+.drops { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 55; }
+.dfree { position: absolute; transition: scale .35s cubic-bezier(.3, 1.4, .5, 1), rotate .6s cubic-bezier(.3, 1.5, .5, 1); }
+.dfree .dpic { box-shadow: 0 12px 32px rgba(18, 16, 24, .2); transition: box-shadow .35s; }
+.dfree.held { cursor: grabbing; scale: 1.07; transition: scale .35s cubic-bezier(.3, 1.4, .5, 1); }
+.dfree.held .dpic { box-shadow: 0 34px 70px rgba(18, 16, 24, .34); }
+body.dragging, body.dragging * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+.dpilefoot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.dpilehint { color: var(--sub); margin: 0; }
+.restack { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 8px 14px; color: var(--ink); opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.4, .5, 1), border-color .2s; cursor: pointer; }
+.restack.on { opacity: 1; pointer-events: auto; transform: none; }
+.restack:hover { border-color: var(--violet); }

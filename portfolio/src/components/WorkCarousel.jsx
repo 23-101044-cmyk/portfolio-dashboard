@@ -79,6 +79,7 @@ function WorkCarousel({ items }) {
     <h2 className="title carttl">My <span className="serif">Merry-Go-Round</span>
       <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="carhorse"><path d="M32 2v60" strokeWidth="2"/><circle cx="32" cy="3" r="2.4" fill="currentColor" stroke="none"/><ellipse cx="29" cy="34" rx="14" ry="7" fill="currentColor" stroke="none"/><path d="M39 31 45 19q2-5 7-4l4 3q1.5 3-2 3h-4l-4 10Z" fill="currentColor" stroke="none"/><path d="M48 16l1-5 3 5" fill="currentColor"/><path d="M45 19q-4 2-5 7" strokeWidth="2"/><path d="M38 39l6 5-2 5M33 40l2 7M21 39l-4 7 3 4M25 40l-1 8"/><path d="M15 31q-8-1-6 10"/></svg>
     </h2>
+    <p className="label carhint">Drag to spin · scroll to speed it up</p>
     <div className="carousel" ref={stageRef} style={{ "--n": n }}>
       <div className="carring" ref={ringRef}>
         <div className="carfloor" aria-hidden="true" />
@@ -94,7 +95,6 @@ function WorkCarousel({ items }) {
           </a>
         ))}
       </div>
-      <p className="label carhint">Drag to spin · scroll to speed it up</p>
     </div>
     </>
   );
